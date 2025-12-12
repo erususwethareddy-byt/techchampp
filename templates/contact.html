@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - TechChampp Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* ---- GLOBAL STYLE ---- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --primary: #0a192f;
+            --secondary: #64ffda;
+            --accent: #00a8ff;
+            --light: #ccd6f6;
+            --dark: #020c1b;
+            --text: #8892b0;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* ---- HEADER ---- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 0;
+            background: rgba(10,25,47,0.95);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo { display: flex; align-items: center; gap: 10px; }
+
+        .logo i { font-size: 2rem; color: var(--secondary); }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul { display: flex; list-style: none; gap: 25px; }
+        nav a {
+            text-decoration: none;
+            color: var(--light);
+            padding: 8px 12px;
+            position: relative;
+        }
+
+        nav a:hover { color: var(--secondary); }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            background: var(--secondary);
+            bottom: 0; left: 0;
+            transition: 0.3s ease;
+        }
+
+        nav a:hover::after { width: 100%; }
+
+        /* ---- HERO ---- */
+        .hero {
+            background: linear-gradient(rgba(10,25,47,0.9), rgba(2,12,27,0.9)),
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1170&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+        }
+
+        .hero h2 { font-size: 3rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; max-width: 800px; margin: auto; }
+
+        /* ---- CONTACT SECTION ---- */
+        .contact-section { padding: 100px 0; }
+        .section-title { text-align: center; margin-bottom: 40px; }
+
+        .contact-content {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-info, .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .info-item {
+            display: flex;
+            background: rgba(2,12,27,0.7);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(100,255,218,0.2);
+        }
+
+        .info-icon {
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-right: 15px;
+        }
+
+        .contact-form {
+            background: rgba(2,12,27,0.7);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid rgba(100,255,218,0.2);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { margin-bottom: 8px; display: block; }
+
+        .form-control {
+            width: 100%; padding: 12px;
+            background: rgba(10,25,47,0.9);
+            border: 1px solid rgba(100,255,218,0.2);
+            border-radius: 8px;
+            color: var(--light);
+        }
+
+        textarea { min-height: 120px; }
+
+        .cta-button {
+            width: 100%;
+            padding: 14px;
+            border-radius: 30px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            color: var(--primary);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* ---- FOOTER ---- */
+        footer {
+            background: var(--dark);
+            padding: 50px 0;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <i class="fas fa-laptop-code"></i>
+                <h1>TechChampp</h1>
+            </div>
+            <nav>
+                <ul>
+                   <li><a href="{{ url_for('home') }}">Home</a></li>
+                   <li><a href="{{ url_for('train') }}">Training</a></li>
+                   <li><a href="{{ url_for('career') }}">Career</a></li>
+                   <li><a href="{{ url_for('about') }}">About</a></li>
+                   <li><a href="{{ url_for('contact') }}">Contact</a></li>
+
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <h2>Contact TechChampp</h2>
+        <p>If you have questions, fill the form below. Our team will contact you shortly.</p>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+    <div class="container">
+
+        <div class="section-title">
+            <h2>Contact Us</h2>
+        </div>
+
+        <div class="contact-content">
+
+            <!-- LEFT SIDE: INFO -->
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <p>We are here to assist you with your queries.</p>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div>
+                        <h4>Our Location</h4>
+                        <p>H.No 39-3-12, Vijayawada – 520010</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-phone"></i></div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+91 98765 43210</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>support@techchampp.com</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE: FORM -->
+            <div class="contact-form">
+                <form method="POST" action="{{ url_for('contact_submit') }}">
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                     <div class="form-group">
+                        <label class="form-label">Subject</label>
+                        <input type="text" name="subject" placeholder="Subject" required>
+
+                    </div>
+
+                    
+
+                    <div class="form-group">
+                        <label class="form-label">Message</label>
+                        <textarea name="message" class="form-control" placeholder="Write your message" required></textarea>
+                    </div>
+
+                    <button class="cta-button">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 TechChampp Technology. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html> 
